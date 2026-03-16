@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Scenario Lab — AI Agent Design</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA=="
+    crossorigin="anonymous"
+    referrerpolicy="no-referrer"
+  />
+</head>
+<body>
+  <nav class="primary-nav">
+    <div class="primary-nav-inner">
+      <span class="primary-nav-logo">AI Ops Studio</span>
+      <div class="primary-nav-links">
+        <a href="/" class="primary-nav-link">Home</a>
+        <a href="/atlas" class="primary-nav-link">Atlas</a>
+        <a href="/scenario-lab" class="primary-nav-link primary-nav-link-active">Scenario Lab</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="scenario-main">
+    <header class="scenario-hero">
+      <div>
+        <h1>Scenario Lab</h1>
+        <p class="scenario-subtitle">Scenario in. Grounded AI Ops agent blueprint out.</p>
+      </div>
+      <p class="scenario-hero-meta">
+        Describe a realistic operations scenario and let the lab synthesize a structured AI agent design grounded in the Atlas.
+      </p>
+    </header>
+
+    <section class="scenario-layout">
+      <section class="scenario-input-panel">
+        <h2 class="scenario-section-title">Describe the scenario</h2>
+        <p class="scenario-input-tagline">Capture the workflow, pain points, and desired change in behavior.</p>
+        <form id="scenarioForm" class="scenario-form">
+          <label class="scenario-label" for="scenarioInput">
+            Scenario
+            <span class="scenario-label-desc">What is happening today, and what should the agent help operators do differently?</span>
+          </label>
+          <textarea
+            id="scenarioInput"
+            class="scenario-textarea"
+            rows="7"
+            placeholder="Example: A customer support team receives high volumes of repetitive refund requests, but a meaningful share are policy edge cases that still need judgment..."
+          ></textarea>
+
+          <div class="scenario-controls-row">
+            <div class="scenario-control">
+              <label class="scenario-label" for="riskLevel">
+                Risk level
+                <span class="scenario-label-desc">Rough sense of acceptable automation risk.</span>
+              </label>
+              <select id="riskLevel" class="scenario-select">
+                <option value="">Not specified</option>
+                <option value="low">Low</option>
+                <option value="medium">Medium</option>
+                <option value="high">High</option>
+              </select>
+            </div>
+
+            <div class="scenario-control">
+              <label class="scenario-label" for="autonomyTarget">
+                Autonomy target
+                <span class="scenario-label-desc">How independently should the agent act?</span>
+              </label>
+              <select id="autonomyTarget" class="scenario-select">
+                <option value="">Not specified</option>
+                <option value="assistive">Assistive</option>
+                <option value="semi-autonomous">Semi-autonomous</option>
+                <option value="highly autonomous">Highly autonomous</option>
+              </select>
+            </div>
+
+            <div class="scenario-control">
+              <label class="scenario-label" for="workflowType">
+                Workflow type
+                <span class="scenario-label-desc">Where in operations does this live?</span>
+              </label>
+              <select id="workflowType" class="scenario-select">
+                <option value="">Not specified</option>
+                <option value="support">Support</option>
+                <option value="risk / compliance">Risk / compliance</option>
+                <option value="quality assurance">Quality assurance</option>
+                <option value="logistics">Logistics</option>
+                <option value="incident handling">Incident handling</option>
+                <option value="escalation management">Escalation management</option>
+                <option value="knowledge operations">Knowledge operations</option>
+                <option value="general / other">General / other</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="scenario-example-chips">
+            <span class="chip-label">Example scenarios</span>
+            <button
+              type="button"
+              class="scenario-chip"
+              data-scenario-chip="A customer support team receives high volumes of repetitive refund requests, but a meaningful share are policy edge cases that still need judgment."
+            >
+              <span class="scenario-chip-icon">①</span>
+              <span>High-volume refunds with edge cases</span>
+            </button>
+            <button
+              type="button"
+              class="scenario-chip"
+              data-scenario-chip="An ops team manually reviews thousands of onboarding submissions and only a small portion are actually risky."
+            >
+              <span class="scenario-chip-icon">②</span>
+              <span>Onboarding risk triage</span>
+            </button>
+            <button
+              type="button"
+              class="scenario-chip"
+              data-scenario-chip="Incident tickets are being routed manually and often bounce between teams before reaching the correct owner."
+            >
+              <span class="scenario-chip-icon">③</span>
+              <span>Incident routing and escalation</span>
+            </button>
+            <button
+              type="button"
+              class="scenario-chip"
+              data-scenario-chip="A marketplace operations team wants an agent that drafts responses and recommends actions, but final approval should remain with human operators."
+            >
+              <span class="scenario-chip-icon">④</span>
+              <span>Draft + recommend, human approves</span>
+            </button>
+          </div>
+
+          <div class="scenario-actions">
+            <div class="scenario-actions-main">
+              <button type="submit" id="generateButton" class="scenario-primary-btn">
+                Generate agent blueprint
+              </button>
+              <p class="scenario-hint">
+                The backend runs locally, grounds in the Atlas CSV, and uses the OpenAI Responses API for structured output.
+              </p>
+            </div>
+            <label class="debug-toggle">
+              <input type="checkbox" id="debugToggle" />
+              <span>Debug view</span>
+            </label>
+          </div>
+        </form>
+      </section>
+
+      <aside class="scenario-output-panel">
+        <h2 class="scenario-section-title">AI Ops agent blueprint</h2>
+
+        <div id="designEmptyState" class="scenario-output-empty">
+          <p>Describe a realistic ops scenario on the left to generate an agent blueprint.</p>
+          <p class="scenario-output-empty-meta">
+            Think in terms of a single workflow: triggers, signals, decisions, and who needs to stay in the loop.
+          </p>
+        </div>
+
+        <div id="designLoading" class="scenario-output-loading hidden" aria-live="polite">
+          <div class="spinner" aria-hidden="true">
+            <div class="scenario-loading-orbit">
+              <div class="scenario-loading-dot"></div>
+            </div>
+          </div>
+          <div>
+            <p class="scenario-loading-title">Designing agent blueprint…</p>
+            <p class="scenario-loading-subtitle">Creating an Atlas-grounded agent...</p>
+            <p class="scenario-loading-phrase" id="loadingPhrase" aria-live="polite"></p>
+          </div>
+        </div>
+
+        <div id="designError" class="scenario-output-error hidden" aria-live="polite">
+          <h3>Something went wrong</h3>
+          <p id="designErrorText"></p>
+          <p class="scenario-output-empty-meta">
+            Confirm the Flask backend is running on <code>http://127.0.0.1:5000</code> and that <code>data/atlas.csv</code> and
+            your <code>OPENAI_API_KEY</code> are configured.
+          </p>
+        </div>
+
+        <section id="designResult" class="scenario-output-card hidden">
+          <header class="blueprint-hero">
+            <div class="blueprint-hero-main">
+              <p class="blueprint-label">Agent objective</p>
+              <h3 id="agentObjective" class="blueprint-title"></h3>
+            </div>
+            <div class="blueprint-hero-meta">
+              <span id="agentTypeBadge" class="badge badge-soft"></span>
+              <span id="agentAutonomyBadge" class="badge badge-outline"></span>
+              <span class="badge badge-atlas">
+                Atlas concepts
+                <span id="atlasConceptCount" class="badge-pill-count">0</span>
+              </span>
+            </div>
+          </header>
+
+          <section class="blueprint-sections-grid">
+            <article id="section-inputs" class="blueprint-section-card">
+              <h4>
+                <i class="fa-solid fa-wave-square blueprint-section-icon" aria-hidden="true"></i>
+                <span>Inputs &amp; signals</span>
+              </h4>
+              <ul></ul>
+            </article>
+
+            <article id="section-decision" class="blueprint-section-card">
+              <h4>
+                <i class="fa-solid fa-scale-balanced blueprint-section-icon" aria-hidden="true"></i>
+                <span>Decision logic / policy</span>
+              </h4>
+              <ul></ul>
+            </article>
+
+            <article id="section-hitl" class="blueprint-section-card">
+              <h4>
+                <i class="fa-solid fa-user-check blueprint-section-icon" aria-hidden="true"></i>
+                <span>Human-in-the-loop checkpoints</span>
+              </h4>
+              <ul></ul>
+            </article>
+
+            <article id="section-observability" class="blueprint-section-card">
+              <h4>
+                <i class="fa-solid fa-chart-line blueprint-section-icon" aria-hidden="true"></i>
+                <span>Observability &amp; logging</span>
+              </h4>
+              <ul></ul>
+            </article>
+
+            <article id="section-failures" class="blueprint-section-card">
+              <h4>
+                <i class="fa-solid fa-triangle-exclamation blueprint-section-icon" aria-hidden="true"></i>
+                <span>Failure modes / risks</span>
+              </h4>
+              <ul></ul>
+            </article>
+
+            <article id="section-metrics" class="blueprint-section-card">
+              <h4>
+                <i class="fa-solid fa-bullseye blueprint-section-icon" aria-hidden="true"></i>
+                <span>Success metrics</span>
+              </h4>
+              <ul></ul>
+            </article>
+
+            <article id="section-rollout" class="blueprint-section-card">
+              <h4>
+                <i class="fa-solid fa-road blueprint-section-icon" aria-hidden="true"></i>
+                <span>Rollout plan</span>
+              </h4>
+              <ul></ul>
+            </article>
+
+            <article id="section-concepts" class="blueprint-section-card">
+              <h4>
+                <i class="fa-solid fa-diagram-project blueprint-section-icon" aria-hidden="true"></i>
+                <span>Relevant Atlas concepts</span>
+              </h4>
+              <div id="atlasConceptPills" class="concept-pill-row"></div>
+            </article>
+
+            <article id="section-questions" class="blueprint-section-card blueprint-section-callout">
+              <h4>
+                <i class="fa-regular fa-circle-question blueprint-section-icon" aria-hidden="true"></i>
+                <span>Open questions</span>
+              </h4>
+              <ul></ul>
+            </article>
+          </section>
+
+          <footer class="blueprint-footer">
+            <button type="button" id="copyBlueprintButton" class="scenario-secondary-btn">
+              Copy blueprint JSON
+            </button>
+            <p class="blueprint-footer-meta">
+              Use this as a starting point for an AI Ops design review — annotate, challenge assumptions, and iterate live.
+            </p>
+          </footer>
+
+          <section id="debugPanel" class="debug-panel hidden" aria-live="polite">
+            <h4 class="debug-title">Debug payloads</h4>
+            <div class="debug-grid">
+              <article class="debug-card">
+                <h5>Raw payload sent</h5>
+                <pre id="debugRequest" class="debug-pre"></pre>
+              </article>
+              <article class="debug-card">
+                <h5>Raw payload received</h5>
+                <pre id="debugResponse" class="debug-pre"></pre>
+              </article>
+            </div>
+          </section>
+        </section>
+      </aside>
+    </section>
+  </main>
+
+  <script src="shared.js"></script>
+  <script src="scenario-lab.js"></script>
+</body>
+</html>
+

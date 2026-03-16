@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Ops Atlas</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <nav class="primary-nav">
+    <div class="primary-nav-inner">
+      <span class="primary-nav-logo">AI Ops Studio</span>
+      <div class="primary-nav-links">
+        <a href="/" class="primary-nav-link">Home</a>
+        <a href="/atlas" class="primary-nav-link primary-nav-link-active">Atlas</a>
+        <a href="/scenario-lab" class="primary-nav-link">Scenario Lab</a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="app-shell app-shell-with-nav">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <h1>AI Ops Atlas</h1>
+        <p class="sidebar-subtitle">Interactive competency map</p>
+      </div>
+
+      <nav id="themeNav" class="theme-nav" aria-label="Theme navigation"></nav>
+
+      <div class="sidebar-footer">
+        <div id="stats" class="stats"></div>
+      </div>
+    </aside>
+
+    <main class="main-panel">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" id="sidebarToggle" class="sidebar-toggle" aria-label="Toggle theme navigation">☰</button>
+          <div class="hero">
+            <h2>AI Ops Atlas</h2>
+            <p class="hero-subtitle">Interactive map of the operating system behind AI-enabled operations</p>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <label class="upload-button">
+            <input type="file" id="csvFileInput" accept=".csv" hidden />
+            <span>Upload CSV</span>
+          </label>
+
+          <div class="search-wrap">
+            <input
+              id="searchInput"
+              type="text"
+              placeholder="Search themes, concepts, examples, risks, workflows..."
+              aria-label="Search"
+            />
+          </div>
+
+          <button type="button" id="expandAllBtn">Expand all</button>
+          <button type="button" id="collapseAllBtn">Collapse all</button>
+
+          <label class="toggle">
+            <input type="checkbox" id="interviewModeToggle" />
+            <span>Interview mode</span>
+          </label>
+
+          <span class="shortcut-hint" aria-hidden="true">⌘K</span>
+        </div>
+      </header>
+
+      <section id="summaryBar" class="summary-bar" aria-live="polite"></section>
+
+      <section id="emptyState" class="empty-state">
+        <div class="empty-card">
+          <h3>Upload a CSV to render your AI Ops Atlas</h3>
+          <p>Use the <strong>Upload CSV</strong> button above. Expected columns: <code>Theme</code>, <code>Subtheme</code>, <code>Title</code>, <code>Definition</code>, <code>Details</code>, <code>Notes/Example/Extras</code>.</p>
+        </div>
+      </section>
+
+      <section id="noMatchesState" class="no-matches-state hidden" aria-live="polite">
+        <div class="no-matches-card">
+          <h3>No matches found</h3>
+          <p>Try broader terms like autonomy, governance, metrics, observability...</p>
+        </div>
+      </section>
+
+      <section id="content" class="content hidden"></section>
+
+      <footer class="main-footer">
+        <p>Built as a local interactive artifact instead of slides</p>
+      </footer>
+    </main>
+  </div>
+
+  <script src="shared.js"></script>
+  <script src="atlas.js"></script>
+</body>
+</html>
+

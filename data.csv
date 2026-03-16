@@ -1,0 +1,44 @@
+Theme,Subtheme,Title,Definition,Details,Notes/Example/Extras
+AI Agents,Core Components of AI Agents,Autonomy,"Broad goal, without explicit instructions",,
+AI Agents,Core Components of AI Agents,Reasoning,Think - act - observe - adjust,"Think: Plan a task
+Act: Query a url
+Observe: results
+Adjust: pivot to other sources if the past step didnt work",
+AI Agents,Core Components of AI Agents,Tool use,Give the AI access to hands via an API/MCP,,
+AI Agents,Modular components of an agent,Model,Baseline reasoning capabilities,"LLM, gemini, claude, etc","Cost & speed optimization: once the baseline is set, match the model capability to only what is actually needed for the task"
+AI Agents,Modular components of an agent,Persona,Modifies how the model acts,"You don’t want the statistical average, you want to prune the network to be precise in terms of how to behave. This improves output quality and consistency",“Act like en expert attorney”
+AI Agents,Modular components of an agent,Instructions,Behavioral contract,"Pseudocode in plain english. Failure point — explicitly define boundaries and how to execute, act and validate output","Bad: check complaint, issue a refund if mad
+Good: step 1; step 2, categorize; check history; if sentiment < 4; validate that refund amount; etc"
+AI Agents,Modular components of an agent,Tools,"Physical hands of the agent. Web scrapers, api, etc",Differentiate from read and write actions,Write actions carry massive operational risk
+AI Agents,The 7-Step Build Process to Building a Resilient AI Agent,1. Write a specific job,1.⁠ ⁠Write a specific job. Exact trigger and exact actions; explicit definition of success,,
+AI Agents,The 7-Step Build Process to Building a Resilient AI Agent,2. Map the workflow visually,2.⁠ ⁠⁠map workflow visually. Map data sources and optimize the business logic. Don’t do stupid things faster,,
+AI Agents,The 7-Step Build Process to Building a Resilient AI Agent,3. Establish Data Connections,3.⁠ ⁠⁠establish data connections with apis,,
+AI Agents,The 7-Step Build Process to Building a Resilient AI Agent,4. Configure Logic/Reasoning Codes,4.⁠ ⁠⁠configure logic/resoning codes,,
+AI Agents,The 7-Step Build Process to Building a Resilient AI Agent,5. Refine the model and prompt,5.⁠ ⁠⁠refine the model and prompt,,
+AI Agents,The 7-Step Build Process to Building a Resilient AI Agent,6. Dead-end preventers,6.⁠ ⁠Dead-end preventers: Build in fallbacks; dead end preventer. Explicitly tell what to do if a specific error occurs. These are the instructions for how to fail gracefully,,These are built into the logic instructions
+AI Agents,The 7-Step Build Process to Building a Resilient AI Agent,7. Testing and deploying,7.⁠ ⁠Testing and deploying with a heavy emphasis on edge cases,,
+AI Agents,Extra notes on building AI Agents,Specialized agents,Instead of one single agent; make multiple agents that each does a specific thing well instead of one doing everything,Build specialized agents that critique each other,
+AI Adoption,Guiding Principles,Scaling,"High performance AI scaling isnt about hands-free automation, but rigorous policy engines with concrete control",,
+IT & AI Standards,ITIL,"Focus on demands & operational value, not technical metrics",,"Optimize the full workflows, not just a single step","Throughput, hours saved"
+IT & AI Standards,ISO,AI system lifecycle processes,AI systems cant just be launched. They are living lifecycle systems and their performance drifts and decays over time. They must be maintained.,,
+IT & AI Standards,ISO,Human in the loop design,"AI supports human decision making, it doesn't replace it","Level 1: AI surfaces insights based on data
+Level 2: Provide recommendations
+Level 3: Assisted actions; human must authorize
+Level 4: AI acts autonomously on low-risk tasks, escalates high risk ones
+Level 5: Full autonomy","3 types of approaches
+•⁠  ⁠approval gates: yes/no
+•⁠  ⁠⁠context solicitation: internal confidence is low; actively interrogate the human for more context
+•⁠  ⁠⁠expert review: SME always corrects; the correction is logged"
+AI Agents,Key Tenets of a good agent,Observability,Traces help the human operator verify the output,Deep understanding to how/why an agent made a decision,
+AI Agents,4 pillars of Observability,Logs,Raw text,,
+AI Agents,4 pillars of Observability,Metrics,"Quantitative usage, latency, failure rates",,
+AI Agents,4 pillars of Observability,Events,Specific occurrences like an api timeout,,
+AI Agents,4 pillars of Observability,Traces,Visualizes the internal thought process,"•⁠  ⁠red string of a forensic investigation 
+•⁠  ⁠what tools were used
+•⁠  ⁠⁠initial input
+•⁠  ⁠⁠reasoning
+•⁠  ⁠⁠data retrieved",
+Adjacent References,Systems Thinking,4 levels of systems thinking,"Lvl 1 - Events: a ticket, a single homeless person
+Lvl 2 - Patterns: always at a certain location, at a certain hour
+Lvl 3 - system structure: why does the pattern keep happening? Zoning laws, a legacy algorithm (RSP/densification)
+Lvl 4 - mental models: deeply held, unconscious beliefs",,

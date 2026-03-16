@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Home — AI Ops Atlas Studio</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA=="
+    crossorigin="anonymous"
+    referrerpolicy="no-referrer"
+  />
+</head>
+<body class="home-body">
+  <nav class="primary-nav">
+    <div class="primary-nav-inner">
+      <span class="primary-nav-logo">AI Ops Studio</span>
+      <div class="primary-nav-links">
+        <a href="/" class="primary-nav-link primary-nav-link-active">Home</a>
+        <a href="/atlas" class="primary-nav-link">Atlas</a>
+        <a href="/scenario-lab" class="primary-nav-link">Scenario Lab</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="home-main">
+    <!-- Hero -->
+    <section class="home-hero" id="top">
+      <div class="home-hero-inner">
+        <div class="home-hero-copy">
+          <p class="home-eyebrow">AI Ops interview artifact</p>
+          <h1 class="home-title">From research threads to an operating atlas.</h1>
+          <p class="home-subtitle">
+            A local product that turns a job description, deep research, and iteration into an interactive AI Ops studio —
+            instead of yet another slide deck.
+          </p>
+          <p class="home-body-copy">
+            This home page is the front door: it frames the project, introduces the Atlas and Scenario Lab, and walks
+            through the workflow that led to building it.
+          </p>
+          <div class="home-hero-ctas">
+            <a href="/atlas" class="home-cta home-cta-primary">
+              <i class="fa-solid fa-map-location-dot home-cta-icon" aria-hidden="true"></i>
+              <span>Explore Atlas</span>
+            </a>
+            <a href="/scenario-lab" class="home-cta home-cta-secondary">
+              <i class="fa-solid fa-flask-vial home-cta-icon" aria-hidden="true"></i>
+              <span>Try Scenario Lab</span>
+            </a>
+          </div>
+        </div>
+        <div class="home-hero-orbit">
+          <div class="home-orbit-core"></div>
+          <div class="home-orbit-ring home-orbit-ring-1"></div>
+          <div class="home-orbit-ring home-orbit-ring-2"></div>
+          <div class="home-orbit-node home-orbit-node-atlas">Atlas</div>
+          <div class="home-orbit-node home-orbit-node-lab">Scenario Lab</div>
+        </div>
+      </div>
+      <div class="home-hero-gradient"></div>
+    </section>
+
+    <!-- Project overview -->
+    <section class="home-section home-overview">
+      <div class="home-section-header">
+        <h2>Three views, one artifact</h2>
+        <p>Each page plays a different role in how we think about AI-enabled operations.</p>
+      </div>
+      <div class="home-overview-grid">
+        <article class="home-overview-card">
+          <div class="home-overview-icon home-overview-icon-home">
+            <i class="fa-solid fa-house home-overview-icon-glyph" aria-hidden="true"></i>
+          </div>
+          <h3>Home</h3>
+          <p>
+            Frames the project, tells the story of how it was built, and makes the workflow itself visible as a
+            first-class object.
+          </p>
+        </article>
+        <article class="home-overview-card">
+          <div class="home-overview-icon home-overview-icon-atlas">
+            <i class="fa-solid fa-layer-group home-overview-icon-glyph" aria-hidden="true"></i>
+          </div>
+          <h3>Atlas</h3>
+          <p>
+            An interactive competency map that turns a CSV into a navigable operating system for AI Ops concepts,
+            examples, and risks.
+          </p>
+        </article>
+        <article class="home-overview-card">
+          <div class="home-overview-icon home-overview-icon-lab">
+            <i class="fa-solid fa-flask home-overview-icon-glyph" aria-hidden="true"></i>
+          </div>
+          <h3>Scenario Lab</h3>
+          <p>
+            A scenario-to-agent lab that grounds in the Atlas and outputs structured agent blueprints for realistic
+            operational situations.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Workflow storytelling -->
+    <section class="home-section home-workflow" id="workflow">
+      <div class="home-section-header">
+        <h2>The workflow behind the artifact</h2>
+        <p>
+          The steps below are loaded from <code>my_workflow.md</code>. Editing that file changes the story this page tells.
+        </p>
+      </div>
+
+      <div id="workflowTimeline" class="workflow-timeline">
+        <div class="workflow-loading" id="workflowLoading">
+          <div class="workflow-spinner"></div>
+          <p>Loading workflow…</p>
+        </div>
+        <div class="workflow-error hidden" id="workflowError">
+          <p>Could not load <code>my_workflow.md</code>. The workflow visualization will fall back to a simple placeholder.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Closing / philosophy -->
+    <section class="home-section home-closing">
+      <div class="home-closing-inner">
+        <h2>Why a local product instead of slides?</h2>
+        <p>
+          Slides can describe how someone thinks. A small product can demonstrate it. Building this as a local, explorable
+          artifact creates a tighter feedback loop between research, design, and implementation — the same loop that makes
+          AI Ops work in practice.
+        </p>
+        <p class="home-closing-tagline">
+          I could have made a deck. Instead, I built a working studio that reflects how I learn, synthesize, and ship.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <script src="home.js"></script>
+</body>
+</html>
+
+
